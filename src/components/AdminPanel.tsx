@@ -549,7 +549,7 @@ export function AdminPanel({ onClose, onCatalogUpdated }: Props) {
 
   if (!authReady) {
     return (
-      <div className="fixed inset-0 z-[90] grid place-items-center bg-sand-50">
+      <div className="bg-beige-down fixed inset-0 z-[90] grid place-items-center">
         <p className="font-label text-xs tracking-widest text-ink-soft uppercase">Carregando...</p>
       </div>
     );
@@ -573,7 +573,7 @@ export function AdminPanel({ onClose, onCatalogUpdated }: Props) {
     : "";
 
   return (
-    <div className="fixed inset-0 z-[90] flex flex-col overflow-hidden bg-sand-50">
+    <div className="bg-beige-down fixed inset-0 z-[90] flex flex-col overflow-hidden">
       {/* Barra superior do Admin */}
       <header className="border-b border-sand-200 bg-white pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">

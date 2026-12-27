@@ -13,7 +13,7 @@ export function Header() {
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl [-webkit-backdrop-filter:saturate(180%)_blur(20px)]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-[linear-gradient(90deg,rgba(184,224,250,0.82)_0%,rgba(200,240,212,0.82)_50%,rgba(254,240,173,0.82)_100%)] pt-[env(safe-area-inset-top)] backdrop-blur-xl [-webkit-backdrop-filter:saturate(180%)_blur(20px)]">
       <a
         href="#conteudo-principal"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-terra-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"

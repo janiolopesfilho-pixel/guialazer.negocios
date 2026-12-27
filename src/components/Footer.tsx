@@ -6,10 +6,10 @@ import { PWAInstallButton } from "./PWAInstallButton";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-sand-200/80 bg-white pb-[env(safe-area-inset-bottom)]">
+    <footer className="relative border-t border-white/50 bg-[linear-gradient(180deg,#b8e0fa_0%,#c8f0d4_55%,#fef0ad_100%)] pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
         {/* Bloco CTA para criação de sites */}
-        <div className="mb-12 rounded-[32px] border border-sand-200 bg-sand-50 p-7 text-center shadow-[0_18px_45px_-28px_rgba(120,60,30,0.35)] sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-10 sm:text-left">
+        <div className="mb-12 rounded-[32px] border border-white/60 bg-[linear-gradient(135deg,rgba(255,255,255,0.88)_0%,rgba(226,249,233,0.86)_55%,rgba(255,248,205,0.88)_100%)] p-7 text-center shadow-[0_18px_45px_-28px_rgba(20,70,60,0.28)] sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-10 sm:text-left">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-1.5 font-label text-xs font-semibold tracking-[0.22em] text-terra-600 uppercase">
               <GlobeIcon className="size-3.5" />
@@ -62,7 +62,7 @@ export function Footer() {
               href={magazine.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-sand-200 bg-sand-50 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-terra-300 hover:text-terra-700"
+              className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-terra-300 hover:text-terra-700"
             >
               <InstagramIcon className="size-4 text-terra-600" />
               <span>@{magazine.instagram}</span>
@@ -72,7 +72,7 @@ export function Footer() {
               href={whatsappUrl(magazine.whatsapp, magazine.message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-sand-200 bg-sand-50 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-terra-300 hover:text-terra-700"
+              className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-terra-300 hover:text-terra-700"
             >
               <WhatsAppIcon className="size-4 text-terra-600" />
               <span>Anunciar {magazine.whatsappDisplay}</span>

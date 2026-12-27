@@ -149,7 +149,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="fixed inset-0 z-[90] grid place-items-center bg-sand-50">
+          <div className="bg-beige-down fixed inset-0 z-[90] grid place-items-center">
             <p className="font-label text-xs tracking-widest text-ink-soft uppercase">
               Carregando...
             </p>

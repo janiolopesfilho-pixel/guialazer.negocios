@@ -106,7 +106,7 @@ export function LoginScreen({ initialError = "", onSuccess, onClose }: Props) {
 
   if (!isSupabaseConfigured) {
     return (
-      <div className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-sand-50 p-5">
+      <div className="bg-beige-down fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto p-5">
         <div className="w-full max-w-md rounded-[32px] border border-sand-200 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(120,60,30,0.35)]">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -156,7 +156,7 @@ export function LoginScreen({ initialError = "", onSuccess, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-sand-50 p-5">
+    <div className="bg-beige-down fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto p-5">
       <div className="w-full max-w-md rounded-[32px] border border-sand-200 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(120,60,30,0.35)]">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">

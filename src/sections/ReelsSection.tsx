@@ -46,12 +46,12 @@ export function ReelsSection({
       <m.div
         aria-hidden="true"
         style={{ y: glowY }}
-        className="pointer-events-none absolute -top-24 -right-32 size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(229,143,105,0.32)_0%,rgba(229,143,105,0)_68%)]"
+        className="pointer-events-none absolute -top-24 -right-32 size-[34rem] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.34)_0%,rgba(56,189,248,0)_68%)]"
       />
       <m.div
         aria-hidden="true"
         style={{ y: glowY2 }}
-        className="pointer-events-none absolute top-40 -left-40 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(223,199,166,0.55)_0%,rgba(223,199,166,0)_68%)]"
+        className="pointer-events-none absolute top-40 -left-40 size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.32)_0%,rgba(250,204,21,0)_68%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 text-center sm:px-8">

@@ -17,7 +17,7 @@ export function GallerySection({ photos, selectedCategory, onResetFilter }: Prop
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/2 h-[28rem] w-[60rem] max-w-none -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(207,108,69,0.22)_0%,rgba(207,108,69,0)_65%)]"
+        className="pointer-events-none absolute -bottom-40 left-1/2 h-[28rem] w-[60rem] max-w-none -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(34,197,94,0.26)_0%,rgba(34,197,94,0)_65%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
