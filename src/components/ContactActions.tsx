@@ -24,7 +24,7 @@ export function ContactActions({ business, decorative = false }: Props) {
       label: `Conversar com ${business.name} no WhatsApp`,
       href: whatsappUrl(
         business.whatsapp,
-        `Olá, ${business.name}! Vi vocês na Vitrine Local.`,
+        `Olá, ${business.name}! Vi vocês no Guiar Lazer e Negócios.`,
       ),
       Icon: WhatsAppIcon,
     },

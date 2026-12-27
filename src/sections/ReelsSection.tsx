@@ -1,16 +1,35 @@
 import { useRef } from "react";
 import { m, useScroll, useTransform } from "framer-motion";
+import { CategoryFilter } from "../components/CategoryFilter";
+import { ArrowIcon, WhatsAppIcon } from "../components/Icons";
 import { ReelsMarquee } from "../components/ReelsMarquee";
 import { Reveal } from "../components/Reveal";
-import { ArrowIcon, WhatsAppIcon } from "../components/Icons";
-import { magazine, reels } from "../data/businesses";
+import { magazine, type ReelItem } from "../data/businesses";
 import { whatsappUrl } from "../utils/links";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const titleLines = ["Pequenos negócios,", "grandes histórias."];
 
-export function ReelsSection() {
+interface Props {
+  reels: ReelItem[];
+  categories: string[];
+  selectedCategory: string;
+  onSelectCategory: (category: string) => void;
+  totalCount: number;
+  filteredCount: number;
+  isLoading?: boolean;
+}
+
+export function ReelsSection({
+  reels,
+  categories,
+  selectedCategory,
+  onSelectCategory,
+  totalCount,
+  filteredCount,
+  isLoading = false,
+}: Props) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const glowY = useTransform(scrollYProgress, [0, 1], [0, 160]);
@@ -23,7 +42,7 @@ export function ReelsSection() {
       aria-labelledby="reels-title"
       className="bg-beige-down relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
-      {/* Luzes ambientes com parallax (apenas transform = leve no Safari/Android) */}
+      {/* Luzes ambientes com parallax */}
       <m.div
         aria-hidden="true"
         style={{ y: glowY }}
@@ -38,7 +57,7 @@ export function ReelsSection() {
       <div className="relative mx-auto max-w-7xl px-5 text-center sm:px-8">
         <Reveal onScroll={false} delay={0.1}>
           <p className="font-label text-xs font-semibold tracking-[0.3em] text-terra-600 uppercase">
-            Revista digital · Edição 01 · 2026
+            Guiar Lazer e Negócios · Revista digital
           </p>
         </Reveal>
 
@@ -62,10 +81,10 @@ export function ReelsSection() {
 
         <Reveal onScroll={false} delay={0.75}>
           <p className="font-hand mt-4 -rotate-1 text-2xl text-terra-600 sm:text-3xl">
-            o que há de melhor no seu bairro
+            o que há de melhor próximo de você
           </p>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            Conheça lojas, cafés e serviços locais em vídeos curtos. Fale direto
+            Conheça lojas, cafés e serviços próximo de você em vídeos curtos. Fale direto
             pelo WhatsApp, siga no Instagram ou trace a rota no mapa.
           </p>
 
@@ -96,16 +115,53 @@ export function ReelsSection() {
         </Reveal>
       </div>
 
+      {/* Filtro por categoria */}
+      <Reveal onScroll={false} delay={0.85} className="relative mt-10 sm:mt-14">
+        <CategoryFilter
+          categories={categories}
+          selected={selectedCategory}
+          onSelect={onSelectCategory}
+          totalCount={totalCount}
+          filteredCount={filteredCount}
+        />
+      </Reveal>
+
       <m.div
-        className="relative mt-12 sm:mt-16"
+        className="relative mt-6 sm:mt-8"
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease, delay: 0.9 }}
       >
-        <ReelsMarquee items={reels} />
-        <p className="mt-2 text-center font-label text-[0.7rem] tracking-[0.25em] text-ink-soft/80 uppercase">
-          Arraste para explorar
-        </p>
+        {isLoading ? (
+          <div className="mx-auto max-w-md px-5 py-12 text-center">
+            <p className="font-label text-xs tracking-widest text-ink-soft uppercase">
+              Carregando vitrines...
+            </p>
+          </div>
+        ) : reels.length > 0 ? (
+          <>
+            <ReelsMarquee items={reels} />
+            {reels.length > 2 && (
+              <p className="mt-2 text-center font-label text-[0.7rem] tracking-[0.25em] text-ink-soft/80 uppercase">
+                Arraste para explorar
+              </p>
+            )}
+          </>
+        ) : (
+          <div className="mx-auto max-w-md px-5 py-10 text-center">
+            <p className="text-sm text-ink-soft">
+              Nenhum reel encontrado em <strong className="text-ink">{selectedCategory}</strong>.
+              Confira as vitrines em imagem logo abaixo.
+            </p>
+            <a
+              href="#galeria"
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-terra-600/25 bg-white px-5 py-2 text-xs font-semibold text-terra-700 transition-colors hover:bg-sand-50"
+            >
+              Ir para a galeria
+              <ArrowIcon className="size-3.5" />
+            </a>
+          </div>
+        )}
       </m.div>
     </section>
   );

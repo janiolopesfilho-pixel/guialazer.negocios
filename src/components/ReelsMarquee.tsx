@@ -64,7 +64,7 @@ export function ReelsMarquee({ items }: Props) {
   useAnimationFrame((_, delta) => {
     const width = setWidth.current;
     const st = s.current;
-    if (!width || !onScreen.current || st.dragging) return;
+    if (!width || !onScreen.current || st.dragging || document.hidden) return;
 
     const dt = Math.min(delta, 50) / 1000;
     let next = x.get();
@@ -131,6 +131,20 @@ export function ReelsMarquee({ items }: Props) {
       s.current.moved = false;
     }
   };
+
+  if (items.length <= 2) {
+    return (
+      <div
+        role="region"
+        aria-label="Reels de pequenos negócios"
+        className="mx-auto flex max-w-7xl flex-wrap justify-center gap-4 px-5 py-6 sm:gap-6 sm:px-8"
+      >
+        {items.map((reel) => (
+          <ReelCard key={reel.id} reel={reel} />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /acesso-gestao-gln
+
+Sitemap: /sitemap.xml

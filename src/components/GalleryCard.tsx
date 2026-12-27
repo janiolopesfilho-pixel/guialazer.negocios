@@ -1,8 +1,9 @@
 import { m } from "framer-motion";
 import type { PhotoItem } from "../data/businesses";
+import { sanitizeMediaUrl } from "../utils/links";
 import { ContactActions } from "./ContactActions";
 
-const src = (id: number, width: number) =>
+const pexelsSrc = (id: number, width: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
 
 interface Props {
@@ -11,6 +12,13 @@ interface Props {
 }
 
 export function GalleryCard({ photo, index }: Props) {
+  const customUrl = sanitizeMediaUrl(photo.imageUrl);
+  const imgSrc = customUrl || (photo.photoId ? pexelsSrc(photo.photoId, 640) : "/og-image.jpg");
+  const imgSrcSet =
+    !customUrl && photo.photoId
+      ? `${pexelsSrc(photo.photoId, 480)} 480w, ${pexelsSrc(photo.photoId, 800)} 800w, ${pexelsSrc(photo.photoId, 1200)} 1200w`
+      : undefined;
+
   return (
     <m.article
       initial={{ opacity: 0, y: 48, scale: 0.97 }}
@@ -21,9 +29,9 @@ export function GalleryCard({ photo, index }: Props) {
       style={{ aspectRatio: photo.ratio }}
     >
       <img
-        src={src(photo.photoId, 640)}
-        srcSet={`${src(photo.photoId, 480)} 480w, ${src(photo.photoId, 800)} 800w, ${src(photo.photoId, 1200)} 1200w`}
-        sizes="(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 94vw"
+        src={imgSrc}
+        srcSet={imgSrcSet}
+        sizes={imgSrcSet ? "(min-width: 1024px) 31vw, (min-width: 640px) 47vw, 94vw" : undefined}
         alt={photo.alt}
         loading="lazy"
         decoding="async"
